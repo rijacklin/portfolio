@@ -41,8 +41,7 @@
 					<article class="card">
 						<h3>LedgerAPI</h3>
 						<p>
-							A financial transaction REST API with a Vue 3 front-end dashboard. Built to explore systems design and inspired
-							by the idempotent design of the Stripe API. Deployed to AWS using AWS CDK and GitHub Actions.
+							An append-only payments ledger API inspired by the idempotent design of the Stripe API, with idempotency keys and PostgreSQL row locking so retries and concurrent requests can't double-spend. Infrastructure on AWS is defined with AWS CDK and deployed through GitHub Actions.
 						</p>
 						<ul class="tags">
 							<li class="tag">C#</li>

@@ -30,11 +30,7 @@
 				<article class="card">
 					<h3>LedgerAPI</h3>
 					<p>
-            A financial transaction REST API built with ASP.NET Core and PostgreSQL, with a Vue 3 front-end dashboard. Built to
-            explore systems design and inspired by the idempotent design of the Stripe API. The API models money as a value
-						object, derives balances from the ledger at request time, and retries colliding writes with randomized exponential
-						backoff. Unit and integration tests run against real PostgreSQL databases via Testcontainers in CI. Deployed to AWS
-						(Lambda, API Gateway, RDS PostgreSQL) using AWS CDK in C#, with keyless OIDC deployments through GitHub Actions.
+            An append-only payments ledger API built with ASP.NET Core and PostgreSQL, inspired by the idempotent design of the Stripe API. Every transaction carries an idempotency key, so retrying a request never charges twice, and each post takes a PostgreSQL row lock on the account so concurrent requests can't spend the same money. Money is a value object in minor units that rejects mixed currencies. Unit and integration tests run against real PostgreSQL databases via Testcontainers in CI, including lock contention and concurrent retries. The AWS stack (Lambda, API Gateway, RDS PostgreSQL in a private VPC with IAM database auth) is defined with AWS CDK in C# and checked with cdk-nag, and a GitHub Actions workflow signs in through OIDC to deploy it, test it, and tear it down. Includes a small Vue 3 dashboard for local use.
 					</p>
 					<ul class="tags">
 						<li class="tag">C#</li>
